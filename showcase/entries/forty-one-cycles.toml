@@ -1,0 +1,14 @@
+name = "Forty-One Cycles"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "A three and a half minute demo with music: raster bars, a scroller, tilted planes, sphere objects, plasma and a tunnel. The picture is from a real SCPH-1001."
+url = "https://github.com/rixnobis/forty-one-cycles"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Code and music are by an AI. The instruments come from the FluidR3 sound bank."
+image = "forty-one-cycles.png"
+image_alt = "Rows of shaded spheres in orange, yellow and green on a dark background"
+play = "forty-one-cycles.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

@@ -10,6 +10,7 @@
          font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
   main { max-width:38rem; margin:0 auto; padding:4rem 1.5rem; }
   h1 { font-size:1.6rem; margin:0 0 .25rem; color:#fff; letter-spacing:.02em; }
+  h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; color:#fff; }
   p.sub { margin:0 0 2.5rem; color:#8b9299; }
   ul { list-style:none; padding:0; margin:0; }
   li { margin:0 0 1.6rem; }
@@ -26,10 +27,15 @@
 <main>
   <h1>ps1dev tools</h1>
   <p class="sub">Browser tools for PlayStation 1 development. No install, nothing uploaded anywhere.
-  Each one is a single self-contained page, so the download link keeps a copy that works offline.</p>
+  The ones with a download link are a single page, so you can keep a copy that works offline.</p>
   <p class="note">timweb, loopy and clutter are largely AI-written and have not had a human source review yet, so expect bugs.
   Report them on each tool's issue tracker. shell-patcher is hand-written and is not covered by this.</p>
   <ul>
+    <li>
+      <a class="name" href="/redux/">PCSX-Redux</a><br>
+      <span class="desc">The PlayStation emulator and debugger, running in your browser. Open a PS-EXE or a
+      disc image and it boots with a free BIOS, so you can try your build without installing anything.</span>
+    </li>
     <li>
       <a class="name" href="/timweb/">timweb</a>
       <a class="dl" href="/timweb/index.html" download="timweb.html">download</a><br>
@@ -55,6 +61,10 @@
       PS-EXE, with optional main RAM and VRAM size overrides applied before it runs.</span>
     </li>
   </ul>
+  <h2>Showcase</h2>
+  <p class="desc"><a class="name" href="/showcase/">Games, demos and engines</a> made for the PS1. Most run right in the browser,
+  and every entry says how much AI went into it.
+  Made one? <a href="https://github.com/ps1dev/ps1dev.github.io/issues/new?template=showcase.yml">Ask to be listed</a>.</p>
   <footer>
     Source: <a href="https://github.com/ps1dev">github.com/ps1dev</a>.
     Format specs live in <a href="https://github.com/ps1dev/standards">standards</a>.

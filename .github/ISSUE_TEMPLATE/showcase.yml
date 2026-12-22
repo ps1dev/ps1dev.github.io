@@ -1,0 +1,104 @@
+name: Add a project to the showcase
+description: Made something for the PS1? Ask to be listed on tools.psx.dev/showcase.
+title: "Showcase: "
+labels: [showcase]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for your own homebrew. Sending the form is your yes to being listed on
+        [the showcase](https://tools.psx.dev/showcase/). You can change or remove your entry later.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name to show, and a link for it if you want one.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - Game
+        - Demo
+        - Engine
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: The project page, repository or itch.io page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: Describe it in a sentence or three
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Drop a screenshot here. 4:3 looks best.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: MIT, GPL, "free to play, all rights reserved", whatever applies.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI use
+      description: This is shown on your entry, and people can filter on it.
+      options:
+        - "None: no AI-generated code, art, sound or text in it"
+        - "Some: people made most of it"
+        - "Mostly: AI made most or all of it"
+    validations:
+      required: true
+  - type: input
+    id: ai_note
+    attributes:
+      label: What was AI used for?
+      description: One line, shown next to the label. Needed unless you picked None.
+  - type: dropdown
+    id: play
+    attributes:
+      label: May people play it in the browser from the showcase?
+      description: It runs in PCSX-Redux on tools.psx.dev.
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File to run in the browser
+      description: If you said yes, a link to the .ps-exe, or to the disc image.
+  - type: input
+    id: credits
+    attributes:
+      label: Based on, or built with
+      description: The game yours is based on, or the engine it uses, if you want them credited.
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: Before you send it
+      options:
+        - label: This is my own work, and it has nothing in it from a commercial game.
+          required: true

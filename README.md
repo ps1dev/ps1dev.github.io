@@ -1,12 +1,28 @@
 # ps1dev.github.io
 
-The landing page for the ps1dev browser tools, served at <https://tools.psx.dev/>.
+The front page and the showcase of <https://tools.psx.dev/>.
 
-It is one static `index.html` with no build step: GitHub Pages serves this branch as-is.
-The tools it links to live in their own repositories and deploy to their own paths under
-the same domain, so adding one here means adding a list entry and nothing else.
+## Tools
 
-| Tool | Repository |
-| --- | --- |
-| [timweb](https://tools.psx.dev/timweb/) | [ps1dev/timweb](https://github.com/ps1dev/timweb) |
-| [loopy](https://tools.psx.dev/loopy/) | [ps1dev/loopy](https://github.com/ps1dev/loopy) |
+Each tool lives in its own repository and deploys to its own path under the same domain.
+
+| Tool | What it does | Repository |
+| --- | --- | --- |
+| [PCSX-Redux](https://tools.psx.dev/redux/) | The PlayStation emulator and debugger, running in the browser | [pcsx-redux/pcsx-redux](https://github.com/pcsx-redux/pcsx-redux), deployed to [ps1dev/redux](https://github.com/ps1dev/redux) |
+| [timweb](https://tools.psx.dev/timweb/) | TIM converter and VRAM layout editor | [ps1dev/timweb](https://github.com/ps1dev/timweb) |
+| [loopy](https://tools.psx.dev/loopy/) | Audio loop point editor, aligned for the SPU | [ps1dev/loopy](https://github.com/ps1dev/loopy) |
+| [clutter](https://tools.psx.dev/clutter/) | Palette animation editor | [ps1dev/clutter](https://github.com/ps1dev/clutter) |
+| [shell-patcher](https://tools.psx.dev/shell-patcher/) | Replaces the shell in a BIOS ROM with a PS-EXE | [ps1dev/shell-patcher](https://github.com/ps1dev/shell-patcher) |
+
+To add a tool, add it here and in `index.html`.
+
+## Showcase
+
+<https://tools.psx.dev/showcase/> lists games, demos and engines made for the PlayStation, and says how much AI went
+into each. Made one? [Ask to be listed](https://github.com/ps1dev/ps1dev.github.io/issues/new?template=showcase.yml).
+The entry format is in [showcase/README.md](showcase/README.md).
+
+## Building
+
+`python3 build.py` (3.11 or later, no packages) checks the showcase entries and writes the site to `_site/`.
+A push to `main` deploys it.
