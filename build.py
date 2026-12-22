@@ -218,6 +218,8 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     shutil.copy(ROOT / 'CNAME', OUT)
+    # Files served as they are at the root, such as the proof of ownership for search consoles.
+    shutil.copytree(ROOT / 'static', OUT, dirs_exist_ok=True)
     (OUT / 'index.html').write_text(fill(ROOT / 'index.html', {}), encoding='utf-8')
     for_search_engines()
     showcase(sorted(entries, key=lambda e: e['name'].lower()))
