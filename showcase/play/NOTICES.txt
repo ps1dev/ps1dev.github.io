@@ -16,7 +16,7 @@ Copyright (c) 2021 Maciej Malecki. MIT licence, text below.
 c64.ps-exe also includes the MEGA65 Open ROMs (BASIC, KERNAL and character set). GNU LGPL version 3, in LGPL-3.0.txt here (it incorporates GPL-3.0.txt).
 Source: https://github.com/MEGA65/open-roms, commit f9a1bab1fddc99aeb872ca7c15dac71197c86ac7
 Source of the program they are built into, to rebuild it with other ROMs:
-https://github.com/ps1dev/c64, commit 3ca4cee73e8646f2dfa31b2953eba83ca4ea2a3e (make -C c64 GAME=trex)
+https://github.com/ps1dev/c64, commit 61bd2ee80620bc6379b13542f603b827ac682fa0 (make -C c64 EXTRA=-DC64_JIT_ONLY GAME=trex)
 
 keynote.ps-exe includes instruments converted from TimGM6mb.sf2.
 Copyright 2004 Tim Brechbill. GNU GPL version 2, in GPL-2.0.txt here.
