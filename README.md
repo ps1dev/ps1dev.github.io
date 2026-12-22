@@ -14,7 +14,7 @@ Each tool lives in its own repository and deploys to its own path under the same
 | [clutter](https://tools.psx.dev/clutter/) | Palette animation editor | [ps1dev/clutter](https://github.com/ps1dev/clutter) |
 | [shell-patcher](https://tools.psx.dev/shell-patcher/) | Replaces the shell in a BIOS ROM with a PS-EXE | [ps1dev/shell-patcher](https://github.com/ps1dev/shell-patcher) |
 
-To add a tool, add it here and in `index.html`.
+To add a tool, add it here, in `index.html`, and in the `PAGES` list of `build.py` (the sitemap).
 
 ## Showcase
 

@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlayStation homebrew showcase</title>
-<meta name="description" content="Games, demos and engines made for the original PlayStation. Every entry says how much of it was made with AI.">
+<title>PlayStation (PS1) homebrew showcase: games, demos and engines</title>
+<meta name="description" content="Homebrew games, demos and engines for the original PlayStation (PS1). Most run in your browser, and every entry says how much of it was made with AI.">
+<link rel="canonical" href="https://tools.psx.dev/showcase/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ps1dev tools">
+<meta property="og:title" content="PlayStation (PS1) homebrew showcase: games, demos and engines">
+<meta property="og:description" content="Homebrew games, demos and engines for the original PlayStation (PS1). Most run in your browser, and every entry says how much of it was made with AI.">
+<meta property="og:url" content="https://tools.psx.dev/showcase/">
+<meta property="og:image" content="https://tools.psx.dev/showcase/shots/the-stacks.png">
+<meta property="og:image:alt" content="The Stacks, a PlayStation game from the showcase.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing:border-box; }
@@ -56,6 +65,10 @@
   .ask h2 { color:#fff; margin-bottom:.35rem; }
   .ask p { margin:0; max-width:50rem; }
   footer { margin-top:2.5rem; color:#8b9299; font-size:.9rem; }
+  .sites { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #2c3136; color:#8b9299; font-size:.9rem; }
+  .sites p { margin:0 0 .4rem; color:#b9bfc6; }
+  .sites ul { list-style:none; margin:0; padding:0; columns:22rem; column-gap:2rem; }
+  .sites li { margin:0; padding:.2rem 0; break-inside:avoid; }
   @media (max-width:40rem) {
     main { padding:1.75rem 1rem; }
     .filters { gap:.5rem; position:static; }
@@ -100,7 +113,7 @@
     Some of them include work by other people: see the <a href="play/NOTICES.txt">notices</a>.<br>
     <a href="/">More PlayStation tools</a>. <a href="{{REPO}}">Source of this page</a>.
   </footer>
-</main>
+{{SITES}}</main>
 <script>
   (() => {
     const DEFAULT_AI = {{DEFAULT_AI}};

@@ -1,0 +1,19 @@
+name: Live addresses
+
+# The pages of tools.psx.dev, learn.consoledev.net, pcsx-redux.consoledev.net and
+# psx-spx.consoledev.net/dev/, as listed in their sitemaps.
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check-urls.py
