@@ -1,0 +1,15 @@
+name = "Master System"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "A Sega Master System running on the PlayStation. It plays Scorched, a tank duel by Haroldo de Oliveira Pinheiro. The picture is from a real SCPH-1000."
+url = "https://github.com/rixnobis/ps1-z80"
+licence = "MIT"
+ai = "mostly"
+ai_note = "The emulator is written by an AI. The game is Haroldo de Oliveira Pinheiro's own work."
+image = "master-system.png"
+image_alt = "Two tanks on green hills under a starry sky, with angle and power numbers at the top"
+play = "master-system.ps-exe"
+includes = { name = "Scorched", url = "https://github.com/haroldo-ok/scorched-sms" }
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

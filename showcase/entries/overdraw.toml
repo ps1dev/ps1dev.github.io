@@ -1,0 +1,14 @@
+name = "Overdraw"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "game"
+about = "A puzzle about drawing order. You can't move the lava, but you can slide a plank in front of it and walk across. Five levels."
+url = "https://github.com/rixnobis/overdraw"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Everything is by an AI, from a single prompt."
+image = "overdraw.png"
+image_alt = "Coloured blocks along the bottom of the screen, a row of tiles above them, and the title Overdraw 5/5"
+play = "overdraw.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

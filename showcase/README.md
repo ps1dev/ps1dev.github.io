@@ -19,10 +19,11 @@ A pull request that adds the two files works too. Rules:
 | `author_url` | Optional. |
 | `play` | Optional, see below. |
 | `play_note` | Optional. Anything the browser version lacks. |
-| `based_on`, `built_with` | Optional credits: `{ name = "...", url = "https://..." }` |
+| `watch` | Optional. A URL to watch it, for something the emulator page cannot run. |
+| `based_on`, `includes`, `built_with` | Optional credits: `{ name = "...", url = "https://..." }` |
 | `added` | Optional date. |
 
-`play` puts a "Play in the browser" button on the entry, which opens the file in PCSX-Redux. It is either the name of a
+`play` puts a "Run in the browser" button on the entry, which opens the file in PCSX-Redux. It is either the name of a
 file in `play/` or a full URL. It takes a `.ps-exe`, an `.iso`, a `.cue`, or a `.zip` holding the executable and its
 PCdrv files. A file hosted elsewhere needs a server that sends `Access-Control-Allow-Origin`. GitHub Pages does,
 GitHub release downloads do not.

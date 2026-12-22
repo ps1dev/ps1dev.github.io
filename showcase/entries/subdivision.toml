@@ -1,0 +1,14 @@
+name = "Subdivision"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "Why floors wobble on the PlayStation, and how games fixed it. Cross goes through the methods, Square shows the triangles."
+url = "https://github.com/pcsx-redux/nugget/tree/main/psyqo/examples/subdivision"
+licence = "MIT"
+ai = "mostly"
+ai_note = "The code is by an AI."
+image = "subdivision.png"
+image_alt = "A checkered floor stretching to the horizon, with a few lines of numbers above it"
+play = "subdivision.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

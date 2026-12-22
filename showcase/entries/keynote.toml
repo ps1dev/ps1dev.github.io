@@ -1,0 +1,14 @@
+name = "Keynote"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "A 90 second piece of music and the shapes that move to it. The shapes follow its notes and its sections."
+url = "https://github.com/pcsx-redux/nugget/tree/main/examples/keynote"
+licence = "MIT, instruments GPL-2.0"
+ai = "mostly"
+ai_note = "Code and music are by an AI. The instruments come from the TimGM6mb sound bank."
+image = "keynote.png"
+image_alt = "Six orange triangles around a centre point, inside a ring of small orange hexagons"
+play = "keynote.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

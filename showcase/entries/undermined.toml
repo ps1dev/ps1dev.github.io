@@ -1,0 +1,14 @@
+name = "Undermined"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "game"
+about = "Dig for diamonds, and mind the rocks you undermine on the way. Ten caves, by the rules of a 1984 classic."
+url = "https://github.com/rixnobis/undermined"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Code, caves, pictures and sounds are by an AI."
+image = "undermined.png"
+image_alt = "A small figure tunnelling through brown earth between boulders and blue diamonds"
+play = "undermined.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22
