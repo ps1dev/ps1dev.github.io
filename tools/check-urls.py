@@ -6,7 +6,7 @@
 
 Every address in a sitemap must answer 200 without a redirect and stay inside the
 sitemap's own folder, since other people's pages may live next to it. A page that
-names a canonical address must name itself.
+names a canonical address must name itself. A sitemap index is followed.
 Nothing to install.
 """
 import html
@@ -24,6 +24,7 @@ SITES = [
     'https://learn.consoledev.net/sitemap.xml',
     'https://pcsx-redux.consoledev.net/sitemap.xml',
     'https://tools.psx.dev/sitemap.xml',
+    'https://psxsplash.github.io/sitemap.xml',
 ]
 TRIES = 3
 
@@ -79,6 +80,8 @@ def check_site(sitemap, pool):
     if status != 200:
         return [f'{sitemap} answers {status}']
     urls = [html.unescape(u.strip()) for u in re.findall(r'<loc>(.*?)</loc>', body, re.S)]
+    if '<sitemapindex' in body:
+        return [p for u in urls for p in check_site(u, pool)] or ([] if urls else [f'{sitemap} lists no sitemaps'])
     base = sitemap.rsplit('/', 1)[0] + '/'
     problems = [f'{sitemap} lists no pages'] if not urls else []
     problems += [f'{sitemap} lists {u}, outside its own folder' for u in urls if not u.startswith(base)]
