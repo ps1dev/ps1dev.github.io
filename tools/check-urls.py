@@ -10,6 +10,7 @@ names a canonical address must name itself.
 Nothing to install.
 """
 import html
+import http.client
 import re
 import sys
 import time
@@ -49,7 +50,7 @@ def get(url):
             status = e.code
             if e.code < 500:
                 break
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             status = str(e) or type(e).__name__
     return status, body
 
