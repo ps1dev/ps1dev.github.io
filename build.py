@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build tools.psx.dev into _site/: the landing page as it is, plus the showcase page.
+"""Build tools.psx.dev into _site/: the landing page, the showcase page and the sitemap.
 
     python3 build.py            check every entry and build
     python3 build.py --check    check every entry only
@@ -21,6 +21,11 @@ ROOT = Path(__file__).resolve().parent
 SHOWCASE = ROOT / 'showcase'
 OUT = ROOT / '_site'
 REPO = 'https://github.com/ps1dev/ps1dev.github.io'
+
+# The pages for search engines to know about. The tools deploy from their own repositories.
+URL = 'https://tools.psx.dev/'
+PAGES = ['', 'showcase/', 'redux/', 'timweb/', 'timweb/manual/', 'loopy/', 'clutter/', 'clutter/manual/',
+         'shell-patcher/']
 
 # What the page shows before anyone touches the filters: 'all', 'none', 'some' or 'mostly'.
 DEFAULT_AI = 'all'
@@ -160,16 +165,28 @@ def filters(name, title, options, current):
     return f'<div class="group" role="group" aria-label="{title}"><span class="label">{title}</span>{buttons}</div>'
 
 
+def fill(template, values):
+    values = {'SITES': (ROOT / 'sites.html').read_text(encoding='utf-8'), **values}
+    return re.sub(r'\{\{(\w+)\}\}', lambda m: values[m.group(1)], template.read_text(encoding='utf-8'))
+
+
+def for_search_engines():
+    locs = ''.join(f'  <url><loc>{URL}{p}</loc></url>\n' for p in PAGES)
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     f'{locs}</urlset>\n', encoding='utf-8')
+    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n', encoding='utf-8')
+
+
 def showcase(entries):
     count = lambda key, value: sum(e[key] == value for e in entries)
     bars = (filters('ai', 'AI use', [('all', 'All', len(entries))] + [(k, t, count('ai', k)) for k, t in AI.items()],
                     DEFAULT_AI) +
             filters('kind', 'Kind', [('all', 'All', len(entries))] + [(k, t, count('kind', k)) for k, t in KINDS.items()],
                     'all'))
-    template = (SHOWCASE / 'page.html').read_text(encoding='utf-8')
     values = {'FILTERS': bars, 'CARDS': '\n'.join(card(e) for e in entries),
               'FORM': f'{REPO}/issues/new?template=showcase.yml', 'REPO': REPO, 'DEFAULT_AI': json.dumps(DEFAULT_AI)}
-    page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m.group(1)], template)
+    page = fill(SHOWCASE / 'page.html', values)
     (OUT / 'showcase' / 'shots').mkdir(parents=True)
     (OUT / 'showcase' / 'index.html').write_text(page, encoding='utf-8')
     for e in entries:
@@ -200,8 +217,9 @@ def main():
         return 0
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    for name in ('index.html', 'CNAME'):
-        shutil.copy(ROOT / name, OUT)
+    shutil.copy(ROOT / 'CNAME', OUT)
+    (OUT / 'index.html').write_text(fill(ROOT / 'index.html', {}), encoding='utf-8')
+    for_search_engines()
     showcase(sorted(entries, key=lambda e: e['name'].lower()))
     print(f'built {OUT}')
     return 0
