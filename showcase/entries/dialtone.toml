@@ -1,0 +1,15 @@
+name = "Dialtone"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "game"
+about = "An incremental game about cold calls. Dial your way through the phone book, buy lines and an autodialer, and find out what the corporation wants. In development."
+url = "https://github.com/rixnobis/dialtone"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Code, writing and voices are by an AI. The pictures are drawn by scripts an AI wrote."
+image = "dialtone.png"
+image_alt = "A red desk phone beside an open phone book listing the numbers on Elm Street"
+play = "dialtone.zip"
+play_note = "The browser version has no voices. The download has them."
+built_with = { name = "psyqo-madnight-engine", url = "https://github.com/Forceh91/psyqo-madnight-engine" }
+added = 2026-12-22

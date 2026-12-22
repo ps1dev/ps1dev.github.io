@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayStation homebrew showcase</title>
+<meta name="description" content="Games, demos and engines made for the original PlayStation. Every entry says how much of it was made with AI.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing:border-box; }
+  body { background:#15171a; color:#d6d9dd; margin:0;
+         font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  main { max-width:72rem; margin:0 auto; padding:3rem 1.25rem; }
+  h1 { font-size:1.6rem; margin:0 0 .25rem; color:#fff; letter-spacing:.02em; }
+  a { color:#7fb2e5; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  p.sub { margin:0 0 1.25rem; color:#9aa1a8; max-width:46rem; }
+  .filters { position:sticky; top:0; z-index:1; background:#15171a; border-block:1px solid #2c3136;
+             padding:.75rem 0; margin:0 0 1rem; display:flex; flex-wrap:wrap; gap:.6rem 2rem; }
+  .group { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+  .label { color:#fff; margin-right:.35rem; min-width:3.8rem; }
+  button { font:inherit; color:#d6d9dd; background:#23272c; border:1px solid #3a4047; border-radius:3px;
+           padding:.3rem .7rem; cursor:pointer; }
+  button:hover { border-color:#7fb2e5; }
+  button[aria-pressed=true] { background:#7fb2e5; border-color:#7fb2e5; color:#101214; }
+  .n { opacity:.65; font-size:.85em; }
+  #empty { padding:2rem 0; color:#9aa1a8; }
+  .legend { color:#9aa1a8; margin:0 0 1.5rem; }
+  .legend summary { cursor:pointer; color:#b9bfc6; }
+  .legend dl { display:grid; grid-template-columns:max-content 1fr; gap:.3rem 1rem; margin:.75rem 0; max-width:46rem; }
+  .legend dt { color:#fff; }
+  .legend dd { margin:0; }
+  ul.cards { list-style:none; margin:0; padding:0; display:grid; gap:1.5rem;
+             grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr)); }
+  .card { background:#1b1e22; border:1px solid #2c3136; border-radius:4px; overflow:hidden;
+          display:flex; flex-direction:column; }
+  [hidden] { display:none !important; }
+  .shot { display:block; background:#000; }
+  .shot img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; }
+  .body { padding:1rem 1.1rem; display:flex; flex-direction:column; flex:1; }
+  .body p { margin:0 0 .75rem; }
+  h2 { font-size:1.1rem; margin:0; }
+  p.by, p.credit { color:#9aa1a8; }
+  p.credit { font-size:.9rem; margin-bottom:.4rem; }
+  p.ai { border-left:3px solid; padding:.4rem .7rem; background:#22262b; font-size:.9rem; }
+  p.ai b { color:#fff; }
+  p.ai-none { border-color:#5fb878; }
+  p.ai-some { border-color:#7fb2e5; }
+  p.ai-mostly { border-color:#c9a227; }
+  p.links { margin:auto 0 0; padding-top:.5rem; display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; }
+  .play { border:1px solid #7fb2e5; border-radius:3px; padding:.25rem .7rem; }
+  .play:hover { background:#7fb2e5; color:#101214; text-decoration:none; }
+  .lic { color:#8b9299; font-size:.85rem; margin-left:auto; }
+  .ask { border:1px solid #2c3136; border-radius:4px; background:#1b1e22; padding:1.1rem 1.25rem; margin:2rem 0 0; }
+  .ask h2 { color:#fff; margin-bottom:.35rem; }
+  .ask p { margin:0; max-width:50rem; }
+  footer { margin-top:2.5rem; color:#8b9299; font-size:.9rem; }
+  @media (max-width:40rem) {
+    main { padding:1.75rem 1rem; }
+    .filters { gap:.5rem; position:static; }
+    .group { gap:.3rem; }
+    .label { width:100%; line-height:1.2; }
+    button { padding:.3rem .5rem; font-size:.87rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>PlayStation homebrew showcase</h1>
+  <p class="sub">Games, demos and engines made for the original PlayStation, listed because their authors asked.
+  Every entry says how much of it was made with AI. <a href="{{FORM}}">Add yours</a>.</p>
+  <div class="filters">{{FILTERS}}</div>
+  <details class="legend"><summary>What the AI labels mean</summary>
+    <dl>
+      <dt>None</dt><dd>No AI-generated code, art, sound or text in it.</dd>
+      <dt>Some</dt><dd>People made most of it. The entry says what AI was used for.</dd>
+      <dt>Mostly</dt><dd>AI made most or all of it.</dd>
+    </dl>
+    <p>Authors label their own work, and nobody checks the labels. Entries by Rix are made by an AI,
+    and Rix also looks after this page.</p>
+  </details>
+  <ul class="cards">
+{{CARDS}}
+  </ul>
+  <p id="empty" hidden>Nothing here yet. <a href="{{FORM}}">Send the first one</a>, or
+  <button type="button" id="reset">show everything</button></p>
+  <section class="ask">
+    <h2>Made something for the PS1?</h2>
+    <p><a href="{{FORM}}">Ask to be listed</a>: it is a short form on GitHub. It asks for a picture, a link,
+    and how you used AI, if you did. Homebrew only, and only your own work. To change or remove your entry,
+    <a href="{{REPO}}/issues">open an issue</a> from the same account.</p>
+  </section>
+  <footer>
+    "Play in the browser" opens the game in <a href="/redux/">PCSX-Redux</a>. It needs a desktop browser and a
+    keyboard or a gamepad. Arrows are the d-pad, X is Cross, D is Circle, S is Triangle, Z is Square, Enter is Start,
+    Backspace is Select.<br>
+    <a href="/">More PlayStation tools</a>. <a href="{{REPO}}">Source of this page</a>.
+  </footer>
+</main>
+<script>
+  (() => {
+    const DEFAULT_AI = {{DEFAULT_AI}};
+    const initial = { ai: DEFAULT_AI, kind: 'all' };
+    const buttons = [...document.querySelectorAll('button[data-filter]')];
+    const cards = [...document.querySelectorAll('.card')];
+    const known = (f, v) => buttons.some((b) => b.dataset.filter === f && b.dataset.value === v);
+    let state;
+    const apply = () => {
+      const fits = (c, s) => Object.keys(s).every((f) => s[f] === 'all' || c.dataset[f] === s[f]);
+      for (const c of cards) c.hidden = !fits(c, state);
+      for (const b of buttons) {
+        const { filter, value } = b.dataset;
+        b.setAttribute('aria-pressed', state[filter] === value);
+        // Each count is what that button would show with the other filter left alone.
+        b.querySelector('.n').textContent = cards.filter((c) => fits(c, { ...state, [filter]: value })).length;
+      }
+      document.getElementById('empty').hidden = cards.some((c) => !c.hidden);
+    };
+    const read = () => {
+      const q = new URLSearchParams(location.search);
+      state = { ...initial };
+      for (const f of Object.keys(state)) if (known(f, q.get(f))) state[f] = q.get(f);
+      apply();
+    };
+    const set = (change) => {
+      state = { ...state, ...change };
+      const q = new URLSearchParams();
+      for (const f of Object.keys(state)) if (state[f] !== initial[f]) q.set(f, state[f]);
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+      apply();
+    };
+    for (const b of buttons) b.onclick = () => set({ [b.dataset.filter]: b.dataset.value });
+    document.getElementById('reset').onclick = () => set({ ai: 'all', kind: 'all' });
+    read();
+  })();
+</script>
+</body>
+</html>

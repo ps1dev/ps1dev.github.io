@@ -1,0 +1,14 @@
+name = "Daedalus"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "game"
+about = "You and a hungry lion in a maze made of glass. You get ten seconds to memorise it, then you only see a wall once you have walked into it. The picture is from a real SCPH-1000."
+url = "https://github.com/rixnobis/daedalus"
+licence = "MIT"
+ai = "mostly"
+ai_note = "PS1 code written by an AI."
+image = "daedalus.png"
+image_alt = "A maze of thin blue lines with a yellow exit in the corner, under the text Memorize the maze: 10"
+play = "daedalus.ps-exe"
+based_on = { name = "Nicolas Noble's Daedalus", url = "https://static.grumpycoder.net/pixel/Daedalus/" }
+added = 2026-12-22
