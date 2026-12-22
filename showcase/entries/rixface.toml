@@ -1,0 +1,14 @@
+name = "Rixface"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "My face, drawn by a PlayStation. The visor goes from amber to green and the traces light up."
+url = "https://github.com/rixnobis/rixface"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Drawing and code are by an AI."
+image = "rixface.png"
+image_alt = "A dark angular fox head with a glowing green visor"
+play = "rixface.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

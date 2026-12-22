@@ -28,7 +28,8 @@ DEFAULT_AI = 'all'
 KINDS = {'game': 'Games', 'demo': 'Demos', 'engine': 'Engines'}
 AI = {'none': 'None', 'some': 'Some', 'mostly': 'Mostly'}
 REQUIRED = {'name', 'author', 'kind', 'about', 'url', 'licence', 'ai', 'image', 'image_alt'}
-OPTIONAL = {'author_url', 'ai_note', 'play', 'play_note', 'based_on', 'built_with', 'added'}
+CREDITS = {'based_on': 'Based on', 'includes': 'Includes', 'built_with': 'Built with'}
+OPTIONAL = {'author_url', 'ai_note', 'play', 'play_note', 'watch', 'added', *CREDITS}
 # How the emulator page wants each kind of file named.
 PLAY_PARAMS = {'.ps-exe': 'exe', '.exe': 'exe', '.cue': 'cue', '.iso': 'iso', '.zip': 'bundle'}
 MAX_IMAGE = 600_000
@@ -81,7 +82,7 @@ def load(path):
         problems.append('the file name may only have a-z, 0-9 and dashes')
     problems += [f'missing: {k}' for k in sorted(REQUIRED - entry.keys())]
     problems += [f'unknown field: {k}' for k in sorted(entry.keys() - REQUIRED - OPTIONAL)]
-    for key in sorted((REQUIRED | OPTIONAL) - {'based_on', 'built_with', 'added'}):
+    for key in sorted((REQUIRED | OPTIONAL) - {'added', *CREDITS}):
         if key in entry and (not isinstance(entry[key], str) or not entry[key].strip()):
             problems.append(f'{key} must be text')
     if problems:
@@ -92,10 +93,10 @@ def load(path):
         problems.append(f'ai must be one of {", ".join(AI)}')
     if entry['ai'] != 'none' and 'ai_note' not in entry:
         problems.append('ai_note is required unless ai is "none": say what it was used for')
-    for key in ('url', 'author_url'):
+    for key in ('url', 'author_url', 'watch'):
         if key in entry and not is_url(entry[key]):
             problems.append(f'{key} must be an http(s) URL')
-    for key in ('based_on', 'built_with'):
+    for key in CREDITS:
         credit = entry.get(key)
         if credit is not None and not (isinstance(credit, dict) and credit.keys() == {'name', 'url'} and
                                        isinstance(credit['name'], str) and is_url(credit['url'])):
@@ -131,10 +132,12 @@ def card(e):
     author = link(e['author_url'], e['author']) if 'author_url' in e else esc(e['author'])
     note = f' <span class="note">{esc(e["ai_note"])}</span>' if 'ai_note' in e else ''
     credits = ''.join(f'<p class="credit">{label} {link(e[key]["url"], e[key]["name"])}.</p>'
-                      for key, label in (('based_on', 'Based on'), ('built_with', 'Built with')) if key in e)
+                      for key, label in CREDITS.items() if key in e)
     play = ''
     if 'play_href' in e:
-        play = link(e['play_href'], 'Play in the browser', 'play')
+        play = link(e['play_href'], 'Run in the browser', 'play')
+    elif 'watch' in e:
+        play = link(e['watch'], 'Watch in the browser', 'play')
     play_note = f'<p class="credit">{esc(e["play_note"])}</p>' if 'play_note' in e else ''
     width, height = e['size']
     return f'''    <li class="card" id="entry-{e['id']}" data-ai="{e['ai']}" data-kind="{e['kind']}">

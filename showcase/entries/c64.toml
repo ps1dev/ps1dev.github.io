@@ -1,0 +1,15 @@
+name = "Commodore 64"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "A Commodore 64 running on the PlayStation, with the game T-Rex 64 by Maciej Malecki loaded. Still in development: the sound and the speed are not there yet."
+url = "https://github.com/ps1dev/c64"
+licence = "MIT, ROMs LGPL-3.0"
+ai = "mostly"
+ai_note = "The emulator is written by an AI. The game and the ROMs are other people's work."
+image = "c64.png"
+image_alt = "A green dinosaur running through a desert past a cactus, with a score at the top"
+play = "c64.ps-exe"
+includes = { name = "T-Rex 64", url = "https://github.com/maciejmalecki/trex64" }
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

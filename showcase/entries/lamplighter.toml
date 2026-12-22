@@ -1,0 +1,15 @@
+name = "Lamplighter"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "game"
+about = "The beacons of a foggy valley have gone dark. Relight them and the lighthouse lamp before the Warden catches you, and mind the cliff edges. It is the sample game of the psxsplash editor."
+url = "https://github.com/psxsplash/lamplighter"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Code, models, textures, music and sounds are by an AI. The title font is EB Garamond."
+image = "lamplighter.png"
+image_alt = "The title Lamplighter over a dark coast with a stone beacon"
+play = "lamplighter.zip"
+play_note = "The browser version has no music."
+built_with = { name = "psxsplash", url = "https://github.com/psxsplash/psxsplash" }
+added = 2026-12-22

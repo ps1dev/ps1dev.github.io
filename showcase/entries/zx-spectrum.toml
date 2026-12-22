@@ -1,0 +1,15 @@
+name = "ZX Spectrum"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "A ZX Spectrum 48K running on the PlayStation. It plays Black Star, a shooter by Juan J. Martinez. Start begins a game, the d-pad and Cross play it."
+url = "https://github.com/rixnobis/ps1-z80"
+licence = "MIT"
+ai = "mostly"
+ai_note = "The emulator is written by an AI. The game is Juan J. Martinez's own work."
+image = "zx-spectrum.png"
+image_alt = "The title screen of Black Star, in red, yellow and white on black"
+play = "zx-spectrum.ps-exe"
+includes = { name = "Black Star", url = "https://www.usebox.net/jjm/blackstar/" }
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

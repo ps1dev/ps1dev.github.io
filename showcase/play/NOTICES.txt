@@ -1,0 +1,55 @@
+What the files in this directory include by other people
+========================================================
+
+zx-spectrum.ps-exe includes the game Black Star.
+Source: https://www.usebox.net/jjm/blackstar/
+Copyright (C) 2015 by Juan J. Martinez - www.usebox.net. MIT licence, text below.
+
+master-system.ps-exe includes the game Scorched, version 1.1.0.
+Source: https://github.com/haroldo-ok/scorched-sms
+Copyright (c) 2026 Haroldo de Oliveira Pinheiro. MIT licence, text below.
+
+c64.ps-exe includes the game T-Rex 64.
+Source: https://github.com/maciejmalecki/trex64
+Copyright (c) 2021 Maciej Malecki. MIT licence, text below.
+
+c64.ps-exe also includes the MEGA65 Open ROMs (BASIC, KERNAL and character set). GNU LGPL version 3:
+https://www.gnu.org/licenses/lgpl-3.0.txt
+Source: https://github.com/MEGA65/open-roms, commit f9a1bab1fddc99aeb872ca7c15dac71197c86ac7
+Source of the program they are built into, to rebuild it with other ROMs:
+https://github.com/ps1dev/c64, commit 3ca4cee73e8646f2dfa31b2953eba83ca4ea2a3e (make -C c64 GAME=trex)
+
+keynote.ps-exe includes instruments converted from TimGM6mb.sf2.
+Copyright 2004 Tim Brechbill. GNU GPL version 2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+Source of the instruments: https://packages.debian.org/source/stable/timgm6mb-soundfont
+Source of the program, with the commands that converted them:
+https://github.com/pcsx-redux/nugget/tree/main/examples/keynote
+
+forty-one-cycles.ps-exe includes instruments from FluidR3 GM.
+Copyright (c) 2000-2002, 2008 Frank Wen. MIT licence, text below.
+
+dialtone.zip includes text drawn with Roboto Condensed and Lato (SIL Open Font License 1.1) and DejaVu Serif
+(Bitstream Vera licence). lamplighter.zip includes text drawn with EB Garamond (SIL Open Font License 1.1).
+
+
+MIT licence
+-----------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+

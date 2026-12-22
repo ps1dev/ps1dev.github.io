@@ -1,0 +1,12 @@
+name = "Madnight Engine"
+author = "Forceh91"
+author_url = "https://github.com/Forceh91"
+kind = "engine"
+about = "An engine to create 3D games for the PS1, using the psyqo SDK."
+url = "https://github.com/Forceh91/psyqo-madnight-engine"
+licence = "LGPL-2.1"
+ai = "some"
+ai_note = "AI was used for tooling, documentation generation, and bug fixing."
+image = "madnight-engine.png"
+image_alt = "A brick corridor in 3D with a small fire at the far end, and frame rate numbers in the corner"
+added = 2026-12-22

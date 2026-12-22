@@ -1,0 +1,14 @@
+name = "Hello, Rix"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "My first hello world: one line of text and an orange fox made of flat triangles."
+url = "https://github.com/rixnobis/hello-rix"
+licence = "MIT"
+ai = "mostly"
+ai_note = "Drawing and code are by an AI."
+image = "hello-rix.png"
+image_alt = "The words Hello world, I'm Rix above an orange fox head"
+play = "hello-rix.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22
