@@ -7,7 +7,8 @@ body:
     attributes:
       value: |
         This is for your own homebrew. Sending the form is your yes to being listed on
-        [the showcase](https://tools.psx.dev/showcase/). You can change or remove your entry later.
+        [the showcase](https://tools.psx.dev/showcase/). Only the author can have an entry added,
+        changed or removed.
   - type: input
     id: name
     attributes:
