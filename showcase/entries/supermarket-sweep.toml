@@ -1,0 +1,12 @@
+name = "Supermarket Sweep"
+author = "Forceh91"
+author_url = "https://github.com/Forceh91"
+kind = "game"
+about = "You explore an abandoned supermarket to take pictures of requested targets, and earn cash. The more cash you earn, the higher you are on the leaderboards."
+url = "https://discord.com/channels/642647820683444236/1572316571140104312"
+licence = "free to play, all rights reserved"
+ai = "some"
+ai_note = "AI was used to track down and fix some pesky bugs."
+image = "supermarket-sweep.png"
+image_alt = "A dark supermarket front with a Supermarket Sweep sign, and a list of two things to photograph: checkout lanes and wet floor signs"
+added = 2026-12-22
