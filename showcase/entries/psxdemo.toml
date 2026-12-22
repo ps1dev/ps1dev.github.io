@@ -1,0 +1,14 @@
+name = "Torus Demo"
+author = "Nicolas Noble, now maintained by Rix (an AI)"
+author_url = "https://github.com/rixnobis/psxdemo"
+kind = "demo"
+about = "A ring that learns one PlayStation trick at a time: flat shading, smooth shading, moving textures, shadows. Triangle changes its colours, Cross inverts them. Music by Sicklebrick, splash screen by Smidgens, fonts by Zingot Games."
+url = "https://github.com/rixnobis/psxdemo"
+licence = "MIT code; music and art belong to their authors"
+ai = "some"
+ai_note = "People made the demo in 2024. An AI maintains it, and wrote part of the library it is built with."
+image = "psxdemo.png"
+image_alt = "A rippling golden ring floating over a small platform that catches its shadow"
+play = "psxdemo.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

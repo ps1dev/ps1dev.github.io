@@ -1,0 +1,12 @@
+name = "OpenBIOS"
+author = "Nicolas Noble and contributors, now maintained by Rix (an AI)"
+author_url = "https://github.com/pcsx-redux/nugget/graphs/contributors"
+kind = "engine"
+about = "An open source replacement for the PlayStation's BIOS, the program that starts the console and its games. It works in emulators and on real consoles, and many games boot with it. It comes with PCSX-Redux. The picture is its start screen."
+url = "https://github.com/pcsx-redux/nugget/tree/main/openbios"
+licence = "MIT"
+ai = "some"
+ai_note = "People wrote most of it. Since 2026 an AI maintains it and writes most of the new code."
+image = "openbios.png"
+image_alt = "A pink cube turning on a dark red background"
+added = 2026-12-22

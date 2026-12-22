@@ -1,0 +1,14 @@
+name = "Teapot"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "The Utah teapot, turning under three coloured lights. The console's geometry chip does the lighting. Triangle, Circle and Cross switch the lights."
+url = "https://github.com/pcsx-redux/nugget/tree/main/psyqo/examples/teapot"
+licence = "MIT"
+ai = "mostly"
+ai_note = "The code is by an AI; its commits carry Nicolas Noble's name. The shape is Martin Newell's teapot from 1975."
+image = "teapot.png"
+image_alt = "A shiny white teapot lit in pink and blue"
+play = "teapot.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22
