@@ -63,7 +63,8 @@ def play_link(value):
     if not param:
         raise ValueError(f'play must end in one of {", ".join(PLAY_PARAMS)}')
     if not is_url(value):
-        if not re.fullmatch(r'[A-Za-z0-9._-]+', value) or not (SHOWCASE / 'play' / value).is_file():
+        f = SHOWCASE / 'play' / value
+        if not re.fullmatch(r'[A-Za-z0-9._-]+', value) or not f.is_file() or f.is_symlink():
             raise ValueError(f'play is neither a URL nor a file in showcase/play: {value}')
         value = f'/showcase/play/{value}'
     return f'/redux/?{param}={quote(value, safe="/:")}'
@@ -100,7 +101,7 @@ def load(path):
                                        isinstance(credit['name'], str) and is_url(credit['url'])):
             problems.append(f'{key} must be {{ name = "...", url = "https://..." }}')
     image = SHOWCASE / 'entries' / entry['image']
-    if '/' in entry['image'] or not image.is_file():
+    if '/' in entry['image'] or not image.is_file() or image.is_symlink():
         problems.append(f'no such picture beside the entry: {entry["image"]}')
     else:
         try:
@@ -137,7 +138,7 @@ def card(e):
     play_note = f'<p class="credit">{esc(e["play_note"])}</p>' if 'play_note' in e else ''
     width, height = e['size']
     return f'''    <li class="card" id="entry-{e['id']}" data-ai="{e['ai']}" data-kind="{e['kind']}">
-      <a class="shot" href="{esc(e['url'])}" tabindex="-1"><img src="shots/{esc(e['image'])}" alt="{esc(e['image_alt'])}" width="{width}" height="{height}" loading="lazy"></a>
+      <a class="shot" href="{esc(e['url'])}" tabindex="-1"><img src="shots/{esc(quote(e['image']))}" alt="{esc(e['image_alt'])}" width="{width}" height="{height}" loading="lazy"></a>
       <div class="body">
         <h2>{link(e['url'], e['name'])}</h2>
         <p class="by">{e['kind'].capitalize()} by {author}</p>
@@ -176,6 +177,12 @@ def showcase(entries):
 
 def main():
     entries, failed = [], False
+    # A symlink in a copied tree would resolve to its target's bytes in the built artifact.
+    for links in (SHOWCASE / 'entries', SHOWCASE / 'play'):
+        for p in sorted(links.rglob('*')) if links.is_dir() else []:
+            if p.is_symlink():
+                failed = True
+                print(f'{p.relative_to(ROOT)}: symbolic links are not allowed here', file=sys.stderr)
     for path in sorted((SHOWCASE / 'entries').glob('*.toml')):
         entry, problems = load(path)
         for p in problems:
