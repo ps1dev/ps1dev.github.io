@@ -48,6 +48,8 @@ def image_size(path):
     if data[:2] == b'\xff\xd8':
         pos = 2
         while pos + 9 < len(data):
+            while pos + 2 < len(data) and data[pos + 1] == 0xff:  # fill bytes before a marker
+                pos += 1
             marker, length = data[pos + 1], struct.unpack('>H', data[pos + 2:pos + 4])[0]
             if 0xc0 <= marker <= 0xcf and marker not in (0xc4, 0xc8, 0xcc):
                 height, width = struct.unpack('>HH', data[pos + 5:pos + 9])
@@ -134,7 +136,7 @@ def card(e):
         play = link(e['play_href'], 'Play in the browser', 'play')
     play_note = f'<p class="credit">{esc(e["play_note"])}</p>' if 'play_note' in e else ''
     width, height = e['size']
-    return f'''    <li class="card" id="{e['id']}" data-ai="{e['ai']}" data-kind="{e['kind']}">
+    return f'''    <li class="card" id="entry-{e['id']}" data-ai="{e['ai']}" data-kind="{e['kind']}">
       <a class="shot" href="{esc(e['url'])}" tabindex="-1"><img src="shots/{esc(e['image'])}" alt="{esc(e['image_alt'])}" width="{width}" height="{height}" loading="lazy"></a>
       <div class="body">
         <h2>{link(e['url'], e['name'])}</h2>
