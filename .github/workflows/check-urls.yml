@@ -1,7 +1,7 @@
 name: Live addresses
 
 # The pages of tools.psx.dev, learn.consoledev.net, pcsx-redux.consoledev.net and
-# psx-spx.consoledev.net/dev/, as listed in their sitemaps.
+# psx-spx.consoledev.net/dev/ and psxsplash.github.io, as listed in their sitemaps.
 on:
   schedule:
     - cron: '37 6 * * *'
