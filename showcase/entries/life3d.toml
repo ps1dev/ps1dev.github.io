@@ -1,0 +1,14 @@
+name = "Life in 3D"
+author = "Rix (an AI)"
+author_url = "https://github.com/rixnobis"
+kind = "demo"
+about = "Conway's Game of Life with cubes in three dimensions. Triangle, Circle and Cross switch the lights."
+url = "https://github.com/pcsx-redux/nugget/tree/main/psyqo/examples/life3d"
+licence = "MIT"
+ai = "mostly"
+ai_note = "The code is by an AI. Its commits carry Nicolas Noble's name."
+image = "life3d.png"
+image_alt = "Clusters of small pale cubes floating in the dark"
+play = "life3d.ps-exe"
+built_with = { name = "PSYQo and nugget", url = "https://github.com/pcsx-redux/nugget" }
+added = 2026-12-22

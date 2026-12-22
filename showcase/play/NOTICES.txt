@@ -30,6 +30,10 @@ Copyright (c) 2000-2002, 2008 Frank Wen. MIT licence, text below.
 dialtone.zip includes text drawn with Roboto Condensed and Lato (SIL Open Font License 1.1) and DejaVu Serif
 (Bitstream Vera licence). lamplighter.zip includes text drawn with EB Garamond (SIL Open Font License 1.1).
 
+psxdemo.ps-exe includes the tune LittleCottonPillow by Sicklebrick, a splash screen by Smidgens and fonts by
+Zingot Games. They belong to their authors.
+Source: https://github.com/rixnobis/psxdemo
+
 
 MIT licence
 -----------
