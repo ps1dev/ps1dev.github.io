@@ -73,7 +73,7 @@ def play_link(value):
         if not re.fullmatch(r'[A-Za-z0-9._-]+', value) or not f.is_file() or f.is_symlink():
             raise ValueError(f'play is neither a URL nor a file in showcase/play: {value}')
         value = f'/showcase/play/{value}'
-    return f'/redux/?{param}={quote(value, safe="/:")}'
+    return f'/redux/?{param}={quote(value, safe="/:")}&fullscreen'
 
 
 def load(path):
